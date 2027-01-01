@@ -1,0 +1,9 @@
+# Raw data (43.5 MB) and local database are regenerated, never committed
+data/raw/*
+!data/raw/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+.venv/
+.ipynb_checkpoints/

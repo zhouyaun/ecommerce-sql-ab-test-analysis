@@ -1,0 +1,6 @@
+order_band,customers,customer_share_pct,gmv_gbp,gmv_share_pct
+1 order,1618,27.6,555999.97,3.3
+2 orders,945,16.1,807039.08,4.7
+3-5 orders,1503,25.7,2100276.76,12.3
+6-10 orders,921,15.7,2582479.23,15.1
+11+ orders,865,14.8,11023518.73,64.6

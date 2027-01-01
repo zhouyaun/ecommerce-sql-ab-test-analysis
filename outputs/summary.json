@@ -1,0 +1,141 @@
+{
+  "dataset": {
+    "name": "UCI Online Retail II",
+    "citation": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D",
+    "licence": "CC BY 4.0",
+    "period": "2009-12-01 to 2011-12-09",
+    "currency": "GBP"
+  },
+  "cleaning_audit": [
+    {
+      "item": "raw_lines 原始行数",
+      "rows": 1067371,
+      "share_of_raw_pct": 100.0
+    },
+    {
+      "item": "exact_duplicates_removed 完全重复行删除",
+      "rows": 34335,
+      "share_of_raw_pct": 3.22
+    },
+    {
+      "item": "rows_after_dedup 去重后行数",
+      "rows": 1033036,
+      "share_of_raw_pct": 96.78
+    },
+    {
+      "item": "cancelled_invoice_lines 取消单行数 (Invoice 以 C 开头)",
+      "rows": 19104,
+      "share_of_raw_pct": 1.79
+    },
+    {
+      "item": "negative_quantity_lines 负数量行数",
+      "rows": 22496,
+      "share_of_raw_pct": 2.11
+    },
+    {
+      "item": "nonpositive_price_lines 价格<=0 行数",
+      "rows": 6019,
+      "share_of_raw_pct": 0.56
+    },
+    {
+      "item": "nonproduct_lines 非商品行数 (邮费/手续费/手工调整等)",
+      "rows": 5967,
+      "share_of_raw_pct": 0.56
+    },
+    {
+      "item": "missing_customer_id_lines CustomerID 缺失行数",
+      "rows": 235151,
+      "share_of_raw_pct": 22.03
+    },
+    {
+      "item": "missing_description_lines Description 缺失行数",
+      "rows": 4275,
+      "share_of_raw_pct": 0.4
+    },
+    {
+      "item": "valid_sale_lines 有效销售行数 (GMV 口径)",
+      "rows": 1003224,
+      "share_of_raw_pct": 93.99
+    }
+  ],
+  "kpi": {
+    "lines_after_dedup": 1033036.0,
+    "valid_sale_lines": 1003224.0,
+    "orders": 39519.0,
+    "identified_customers": 5852.0,
+    "gmv_gbp": 19643453.0,
+    "aov_gbp": 497.06,
+    "avg_units_per_line": 11.15,
+    "cancelled_merchandise_gbp": -716425.97,
+    "cancelled_invoices": 8292.0,
+    "net_merchandise_gbp": 18927027.03
+  },
+  "repeat_customer_rate_pct": 72.3,
+  "ab_test_simulated": {
+    "data_nature": "模拟数据方法演示 (simulated, seed=42); not a real experiment",
+    "scenario": "Cart-page free-shipping progress bar 购物车满额包邮进度条",
+    "design": {
+      "baseline_conversion_assumed": 0.08,
+      "mde_abs_pp": 0.8,
+      "mde_relative_pct": 10.0,
+      "alpha_two_sided": 0.05,
+      "power": 0.8,
+      "required_n_per_group": 18872,
+      "planned_n_per_group": 20000,
+      "allocation": "50/50 user-level randomisation"
+    },
+    "randomisation_checks": {
+      "n_control": 19853,
+      "n_treatment": 20147,
+      "srm_chi2": 2.1609,
+      "srm_p_value": 0.1416,
+      "srm_flag": false
+    },
+    "primary_metric": {
+      "metric": "purchase conversion rate",
+      "control_conversions": 1568,
+      "treatment_conversions": 1752,
+      "control_rate": 0.07898,
+      "treatment_rate": 0.08696,
+      "abs_diff_pp": 0.798,
+      "abs_diff_ci95_pp": [
+        0.258,
+        1.339
+      ],
+      "relative_lift_pct": 10.1,
+      "z_statistic": 2.893,
+      "chi2_statistic": 8.367,
+      "p_value": 0.00382
+    },
+    "guardrails": {
+      "revenue_per_user_gbp_control": 3.465,
+      "revenue_per_user_gbp_treatment": 3.988,
+      "revenue_per_user_diff_ci95": [
+        0.232,
+        0.814
+      ],
+      "aov_gbp_control": 43.88,
+      "aov_gbp_treatment": 45.86,
+      "cancellation_rate_control": 0.0351,
+      "cancellation_rate_treatment": 0.0428,
+      "cancellation_diff_pp": 0.773,
+      "cancellation_diff_ci95_pp": [
+        -0.541,
+        2.088
+      ],
+      "cancellation_p_value": 0.2515
+    },
+    "decision": {
+      "rule": "Ship iff primary 95% CI > 0, RPU lower CI > -GBP 0.05, and cancellation upper CI < +1.0 pp (pre-specified).",
+      "primary_ok": true,
+      "rpu_ok": true,
+      "cancellation_ok": false,
+      "recommendation": "DO NOT SHIP / keep testing (in this simulation)"
+    },
+    "caveats": [
+      "Simulated data: the lift reflects the assumed TRUE_EFFECT, not evidence about any real product.",
+      "No peeking correction: analyse once at the planned n, or use sequential methods if monitoring daily.",
+      "Guardrails are checked against pre-set margins, not p-hacked after seeing results."
+    ]
+  }
+}

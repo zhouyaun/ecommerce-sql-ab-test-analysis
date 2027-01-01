@@ -1,0 +1,7 @@
+segment,customers,customer_share_pct,avg_recency_days,avg_frequency,avg_monetary_gbp,total_monetary_gbp,monetary_share_pct
+Champions 核心高价值,1330,22.7,19.1,16.52,8800.97,11705284.45,68.6
+Loyal 高频忠诚,975,16.7,174.6,7.97,3019.63,2944135.47,17.2
+Regular 一般客户,1101,18.8,75.0,2.56,999.34,1100278.67,6.4
+At Risk 高频流失风险,479,8.2,381.9,3.08,1274.47,610469.99,3.6
+Hibernating 沉睡低频,1525,26.1,456.2,1.26,352.44,537473.81,3.1
+New / Promising 新客潜力,442,7.6,27.3,1.46,388.4,171671.38,1.0

@@ -1,0 +1,11 @@
+item,rows,share_of_raw_pct
+raw_lines 原始行数,1067371,100.0
+exact_duplicates_removed 完全重复行删除,34335,3.22
+rows_after_dedup 去重后行数,1033036,96.78
+cancelled_invoice_lines 取消单行数 (Invoice 以 C 开头),19104,1.79
+negative_quantity_lines 负数量行数,22496,2.11
+nonpositive_price_lines 价格<=0 行数,6019,0.56
+nonproduct_lines 非商品行数 (邮费/手续费/手工调整等),5967,0.56
+missing_customer_id_lines CustomerID 缺失行数,235151,22.03
+missing_description_lines Description 缺失行数,4275,0.4
+valid_sale_lines 有效销售行数 (GMV 口径),1003224,93.99
